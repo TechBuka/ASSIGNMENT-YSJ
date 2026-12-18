@@ -1,0 +1,2564 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/fraction-its/ontology"
+         xmlns="http://www.semanticweb.org/fraction-its/ontology#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/fraction-its/ontology">
+  <rdfs:label xml:lang="en">Fraction Arithmetic Intelligent Tutoring System Ontology</rdfs:label>
+  <rdfs:comment xml:lang="en">Domain, student and tutor model for an ITS that teaches simplifying, comparing, adding, subtracting, multiplying and dividing fractions. Scope: positive proper and improper fractions; mixed numbers excluded. Misconceptions and feedback design are taken from the research literature (see 'source' annotations).</rdfs:comment>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.1</owl:versionInfo>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ6: Which badges has a learner earned?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ3: Which hints address a given misconception, and in what order?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ5: Which skill should a learner review after showing a misconception?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ7: Which exercises are advanced (difficulty 3 or more)?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ1: Which skills must a learner master before dividing fractions?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ8: What is the simplest form of a given fraction, and which fractions are equivalent to it?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ2: Which misconceptions can occur when adding fractions with different denominators?</competencyQuestion>
+  <competencyQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQ4: Which exercises can reveal whole number bias?</competencyQuestion>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">has prerequisite</rdfs:label>
+  <rdfs:comment xml:lang="en">Transitive: all skills that must come before this skill.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDirectPrerequisite">
+  <rdfs:subPropertyOf rdf:resource="#hasPrerequisite"/>
+  <owl:inverseOf rdf:resource="#isPrerequisiteOf"/>
+  <rdfs:label xml:lang="en">has direct prerequisite</rdfs:label>
+  <rdfs:comment xml:lang="en">The skill(s) taught immediately before this skill.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <owl:inverseOf rdf:resource="#hasDirectPrerequisite"/>
+  <rdfs:label xml:lang="en">is prerequisite of</rdfs:label>
+  <rdfs:comment xml:lang="en">Inverse of has direct prerequisite.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesOperation">
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">uses operation</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#practisesSkill">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">practises skill</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasFirstOperand">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Fraction"/>
+  <rdfs:label xml:lang="en">has first operand</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSecondOperand">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Fraction"/>
+  <rdfs:label xml:lang="en">has second operand</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCorrectAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Fraction"/>
+  <rdfs:label xml:lang="en">has correct answer</rdfs:label>
+  <rdfs:comment xml:lang="en">Correct answer in simplest form.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#canRevealMisconception">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">can reveal misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">This exercise is designed so that this misconception gives a predictable wrong answer.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#occursInSkill">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">occurs in skill</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indicatesGapIn">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">indicates gap in</rdfs:label>
+  <rdfs:comment xml:lang="en">The earlier skill the learner should review if they show this misconception.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#addressedByHint">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">addressed by hint</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hintForSkill">
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">hint for skill</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesRepresentation">
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="#Representation"/>
+  <rdfs:label xml:lang="en">uses representation</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#illustratesMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErroneousExample"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">illustrates misconception</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#awardedForSkill">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Badge"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">awarded for skill</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isEquivalentTo">
+  <rdfs:domain rdf:resource="#Fraction"/>
+  <rdfs:range rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:label xml:lang="en">is equivalent to</rdfs:label>
+  <rdfs:comment xml:lang="en">Symmetric and transitive: fractions with the same value.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSimplestForm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Fraction"/>
+  <rdfs:range rdf:resource="#Fraction"/>
+  <rdfs:label xml:lang="en">has simplest form</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMasteryRecord">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#MasteryRecord"/>
+  <rdfs:label xml:lang="en">has mastery record</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#forSkill">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MasteryRecord"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">for skill</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMastered">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">has mastered</rdfs:label>
+  <rdfs:comment xml:lang="en">Inferred by SWRL rule from mastery records.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExhibited">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">has exhibited</rdfs:label>
+  <rdfs:comment xml:lang="en">The learner made an error matching this misconception.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasAttempted">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Exercise"/>
+  <rdfs:label xml:lang="en">has attempted</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#needsReviewOf">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#hasExhibited"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#indicatesGapIn"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:label xml:lang="en">needs review of</rdfs:label>
+  <rdfs:comment xml:lang="en">Inferred by property chain: hasExhibited o indicatesGapIn.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasEarnedBadge">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Badge"/>
+  <rdfs:label xml:lang="en">has earned badge</rdfs:label>
+  <rdfs:comment xml:lang="en">Inferred by SWRL rule.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#numeratorValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Fraction"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">numerator value</rdfs:label>
+  <rdfs:comment xml:lang="en">Top number of the fraction.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#denominatorValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Fraction"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">denominator value</rdfs:label>
+  <rdfs:comment xml:lang="en">Bottom number of the fraction (never 0).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#skillCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">skill code</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#teachingOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">teaching order</rdfs:label>
+  <rdfs:comment xml:lang="en">Default position in the learning path.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">difficulty level</rdfs:label>
+  <rdfs:comment xml:lang="en">1 = easy, 2 = medium, 3 = hard.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#questionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">question text</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#bugRuleId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">bug rule id</rdfs:label>
+  <rdfs:comment xml:lang="en">Name of the Python function that reproduces this buggy procedure, used to diagnose wrong answers.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#wrongAnswerExample">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">wrong answer example</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">hint text</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">hint level</rdfs:label>
+  <rdfs:comment xml:lang="en">1 = cognitive conflict, 2 = worked step.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exampleText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErroneousExample"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">example text</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#badgeName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Badge"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">badge name</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#learnerName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">learner name</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#masteryProbability">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MasteryRecord"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="en">mastery probability</rdfs:label>
+  <rdfs:comment xml:lang="en">Probability (0-1) that the skill is known, updated by Bayesian Knowledge Tracing in the app.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#masteryStatus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MasteryRecord"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">mastery status</rdfs:label>
+  <rdfs:comment xml:lang="en">'not started', 'learning' or 'mastered' (mastered when probability &gt;= 0.95).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#attemptCount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MasteryRecord"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">attempt count</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#points">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">points</rdfs:label>
+  <rdfs:comment xml:lang="en">Gamification points.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#questionType">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">question type</rdfs:label>
+  <rdfs:comment xml:lang="en">identify, gcf, lcd, equivalent, reciprocal, simplify, compare, add, subtract, multiply or divide. Tells the app how to show and mark the question.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#answerFormat">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">answer format</rdfs:label>
+  <rdfs:comment xml:lang="en">'simplest fraction' (must be fully simplified), 'exact fraction' (must match exactly), 'whole number' or 'choice'.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#targetDenominator">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">target denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">For equivalent-fraction questions: the denominator the answer must have.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="#source">
+  <rdfs:label xml:lang="en">source</rdfs:label>
+  <rdfs:comment xml:lang="en">Academic source that justifies this entity (knowledge acquisition trace).</rdfs:comment>
+</owl:AnnotationProperty>
+
+<owl:AnnotationProperty rdf:about="#example">
+  <rdfs:label xml:lang="en">example</rdfs:label>
+  <rdfs:comment xml:lang="en">A worked example of the entity.</rdfs:comment>
+</owl:AnnotationProperty>
+
+<owl:AnnotationProperty rdf:about="#competencyQuestion">
+  <rdfs:label xml:lang="en">competency question</rdfs:label>
+  <rdfs:comment xml:lang="en">A question the ontology must be able to answer.</rdfs:comment>
+</owl:AnnotationProperty>
+
+<owl:Class rdf:about="#DomainModel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Domain Model</rdfs:label>
+  <rdfs:comment xml:lang="en">Knowledge about fractions: concepts, skills, fractions, misconceptions and exercises.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chang et al. (2020) five-component ITS architecture</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StudentModel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Student Model</rdfs:label>
+  <rdfs:comment xml:lang="en">Knowledge about the learner: mastery, errors and progress.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chang et al. (2020)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TutorModel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Tutor Model</rdfs:label>
+  <rdfs:comment xml:lang="en">Pedagogical knowledge: hints, feedback, representations and rewards.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chang et al. (2020)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Fraction">
+  <rdfs:subClassOf rdf:resource="#DomainModel"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#numeratorValue"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#denominatorValue"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">A number written as numerator/denominator, both positive whole numbers.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ProperFraction">
+  <rdfs:subClassOf rdf:resource="#Fraction"/>
+  <owl:disjointWith rdf:resource="#ImproperFraction"/>
+  <rdfs:label xml:lang="en">Proper Fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">Numerator is smaller than the denominator (value less than 1).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ImproperFraction">
+  <rdfs:subClassOf rdf:resource="#Fraction"/>
+  <rdfs:label xml:lang="en">Improper Fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">Numerator is equal to or larger than the denominator (value 1 or more).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#UnitFraction">
+  <rdfs:subClassOf rdf:resource="#Fraction"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Fraction"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#numeratorValue"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Unit Fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">A fraction with numerator 1. Defined class: inferred by the reasoner.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Skill">
+  <rdfs:subClassOf rdf:resource="#DomainModel"/>
+  <rdfs:label xml:lang="en">Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">A learning objective (knowledge component) the learner must master.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#FoundationSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">Foundation Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Basic fraction knowledge needed before the six target operations.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SimplifyingSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">Simplifying Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Writing a fraction in its simplest form.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ComparingSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">Comparing Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Deciding which of two fractions is larger.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#OperationSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+  <rdfs:label xml:lang="en">Operation Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Calculating with two fractions.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AdditionSkill">
+  <rdfs:subClassOf rdf:resource="#OperationSkill"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#usesOperation"/>
+      <owl:someValuesFrom rdf:resource="#Operation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Addition Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Adding fractions.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SubtractionSkill">
+  <rdfs:subClassOf rdf:resource="#OperationSkill"/>
+  <rdfs:label xml:lang="en">Subtraction Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Subtracting fractions.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiplicationSkill">
+  <rdfs:subClassOf rdf:resource="#OperationSkill"/>
+  <rdfs:label xml:lang="en">Multiplication Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Multiplying fractions.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DivisionSkill">
+  <rdfs:subClassOf rdf:resource="#OperationSkill"/>
+  <rdfs:label xml:lang="en">Division Skill</rdfs:label>
+  <rdfs:comment xml:lang="en">Dividing fractions.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="#DomainModel"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#occursInSkill"/>
+      <owl:someValuesFrom rdf:resource="#Skill"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#addressedByHint"/>
+      <owl:someValuesFrom rdf:resource="#ConflictHint"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#addressedByHint"/>
+      <owl:someValuesFrom rdf:resource="#WorkedStepHint"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">A known wrong idea or buggy procedure that produces a predictable wrong answer.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020); Burr et al. (2026); Lee (2026); Sari et al. (2024)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WholeNumberBias">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">Whole Number Bias</rdfs:label>
+  <rdfs:comment xml:lang="en">Treating the numerator and denominator as two separate whole numbers.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020; 2026); Alonso-Diaz (2021) numerator bias</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StrategyError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">Strategy Error</rdfs:label>
+  <rdfs:comment xml:lang="en">Using the procedure of one operation for another, or skipping a step (gap in prior knowledge).</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020), citing Braithwaite et al. (2017)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PartWholeMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">Part-Whole Misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">Wrong idea about what the parts of a fraction mean.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MagnitudeMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">Magnitude Misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">Wrong idea about the size of a fraction.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026); Newcombe et al. (2023)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf rdf:resource="#DomainModel"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#practisesSkill"/>
+      <owl:onClass rdf:resource="#Skill"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCorrectAnswer"/>
+      <owl:someValuesFrom rdf:resource="#Fraction"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Exercise</rdfs:label>
+  <rdfs:comment xml:lang="en">A practice question that targets one skill.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#difficultyLevel"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Advanced Exercise</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: any exercise with difficulty level 3 or higher.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Operation">
+  <rdfs:subClassOf rdf:resource="#DomainModel"/>
+  <rdfs:label xml:lang="en">Operation</rdfs:label>
+  <rdfs:comment xml:lang="en">One of the arithmetic operations: +, -, x, /, compare, simplify.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="#StudentModel"/>
+  <owl:disjointWith rdf:resource="#MasteryRecord"/>
+  <rdfs:label xml:lang="en">Learner</rdfs:label>
+  <rdfs:comment xml:lang="en">A student using the tutor.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MasteryRecord">
+  <rdfs:subClassOf rdf:resource="#StudentModel"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#forSkill"/>
+      <owl:onClass rdf:resource="#Skill"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Mastery Record</rdfs:label>
+  <rdfs:comment xml:lang="en">Links one learner to one skill with a mastery probability (Bayesian Knowledge Tracing style).</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nedombeloni (2024); Shimada (2025) Bayesian Knowledge Tracing</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StrugglingLearner">
+  <rdfs:subClassOf rdf:resource="#Learner"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Learner"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasExhibited"/>
+          <owl:someValuesFrom rdf:resource="#Misconception"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Struggling Learner</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a learner who has shown at least one misconception.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#WholeNumberBiasLearner">
+  <rdfs:subClassOf rdf:resource="#Learner"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Learner"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasExhibited"/>
+          <owl:someValuesFrom rdf:resource="#WholeNumberBias"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Whole Number Bias Learner</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a learner who has shown a whole number bias misconception.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="#TutorModel"/>
+  <rdfs:label xml:lang="en">Hint</rdfs:label>
+  <rdfs:comment xml:lang="en">Help text shown to the learner.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ConflictHint">
+  <rdfs:subClassOf rdf:resource="#Hint"/>
+  <owl:disjointWith rdf:resource="#WorkedStepHint"/>
+  <rdfs:label xml:lang="en">Level 1 - Cognitive Conflict Hint</rdfs:label>
+  <rdfs:comment xml:lang="en">First feedback after a wrong answer: makes the learner see the contradiction without giving the answer.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kusuma (2026) two-level feedback; Burr et al. (2020)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkedStepHint">
+  <rdfs:subClassOf rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Level 2 - Worked Step Hint</rdfs:label>
+  <rdfs:comment xml:lang="en">Second feedback after a repeated wrong answer: shows the correct step.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kusuma (2026)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ErroneousExample">
+  <rdfs:subClassOf rdf:resource="#TutorModel"/>
+  <rdfs:label xml:lang="en">Erroneous Example</rdfs:label>
+  <rdfs:comment xml:lang="en">A wrong solution by a fictional student that the learner must find and fix.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020)</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Representation">
+  <rdfs:subClassOf rdf:resource="#TutorModel"/>
+  <rdfs:label xml:lang="en">Representation</rdfs:label>
+  <rdfs:comment xml:lang="en">A visual or symbolic way to show a fraction.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lee (2026); Parungao (2021); Hakim (2019) virtual manipulatives</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Badge">
+  <rdfs:subClassOf rdf:resource="#TutorModel"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#awardedForSkill"/>
+      <owl:onClass rdf:resource="#Skill"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Badge</rdfs:label>
+  <rdfs:comment xml:lang="en">Gamification reward earned by mastering a skill.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dermeval et al. (2019) GaTO gamification ontology</source>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Op_Addition">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Addition (+)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Op_Subtraction">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Subtraction (-)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Op_Multiplication">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Multiplication (x)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Op_Division">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Division (÷)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Op_Comparison">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Comparison (&lt;, =, &gt;)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Op_Simplification">
+  <rdf:type rdf:resource="#Operation"/>
+  <rdfs:label xml:lang="en">Simplification (simplify)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S01_PartWhole">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <rdfs:label xml:lang="en">Understand a fraction as equal parts of a whole</rdfs:label>
+  <rdfs:comment xml:lang="en">Know that a fraction shows equal parts of one whole.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S01</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S02_NumeratorDenominator">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <hasDirectPrerequisite rdf:resource="#S01_PartWhole"/>
+  <rdfs:label xml:lang="en">Identify numerator and denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Know that the denominator is how many equal parts the whole has and the numerator is how many are taken.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S02</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S03_FactorsGCF">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <rdfs:label xml:lang="en">Find factors and the greatest common factor (GCF)</rdfs:label>
+  <rdfs:comment xml:lang="en">Find the largest number that divides both numerator and denominator.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S03</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S04_MultiplesLCM">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <rdfs:label xml:lang="en">Find multiples and the lowest common multiple (LCM)</rdfs:label>
+  <rdfs:comment xml:lang="en">Find the smallest number that both denominators divide into.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S04</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S05_EquivalentFractions">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <hasDirectPrerequisite rdf:resource="#S02_NumeratorDenominator"/>
+  <rdfs:label xml:lang="en">Recognise and make equivalent fractions</rdfs:label>
+  <rdfs:comment xml:lang="en">Multiply or divide the numerator AND denominator by the same number.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S05</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S06_Simplify">
+  <rdf:type rdf:resource="#SimplifyingSkill"/>
+  <usesOperation rdf:resource="#Op_Simplification"/>
+  <hasDirectPrerequisite rdf:resource="#S03_FactorsGCF"/>
+  <hasDirectPrerequisite rdf:resource="#S05_EquivalentFractions"/>
+  <rdfs:label xml:lang="en">Simplify a fraction to its simplest form</rdfs:label>
+  <rdfs:comment xml:lang="en">Divide numerator and denominator by their GCF.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S06</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</teachingOrder>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kusuma (2026)</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S07_CompareSameDenominator">
+  <rdf:type rdf:resource="#ComparingSkill"/>
+  <usesOperation rdf:resource="#Op_Comparison"/>
+  <hasDirectPrerequisite rdf:resource="#S02_NumeratorDenominator"/>
+  <rdfs:label xml:lang="en">Compare fractions with the same denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Same-sized parts: the larger numerator is the larger fraction.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S07</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S08_CompareSameNumerator">
+  <rdf:type rdf:resource="#ComparingSkill"/>
+  <usesOperation rdf:resource="#Op_Comparison"/>
+  <hasDirectPrerequisite rdf:resource="#S02_NumeratorDenominator"/>
+  <rdfs:label xml:lang="en">Compare fractions with the same numerator</rdfs:label>
+  <rdfs:comment xml:lang="en">Same number of parts: the smaller denominator means bigger parts, so the larger fraction.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S08</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S09_CompareUnlike">
+  <rdf:type rdf:resource="#ComparingSkill"/>
+  <usesOperation rdf:resource="#Op_Comparison"/>
+  <hasDirectPrerequisite rdf:resource="#S07_CompareSameDenominator"/>
+  <hasDirectPrerequisite rdf:resource="#S04_MultiplesLCM"/>
+  <hasDirectPrerequisite rdf:resource="#S05_EquivalentFractions"/>
+  <rdfs:label xml:lang="en">Compare fractions with different denominators</rdfs:label>
+  <rdfs:comment xml:lang="en">Rewrite both fractions with a common denominator, then compare numerators.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S09</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</teachingOrder>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Newcombe et al. (2023); Burr et al. (2026)</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S10_AddSameDenominator">
+  <rdf:type rdf:resource="#AdditionSkill"/>
+  <usesOperation rdf:resource="#Op_Addition"/>
+  <hasDirectPrerequisite rdf:resource="#S06_Simplify"/>
+  <rdfs:label xml:lang="en">Add fractions with the same denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Add the numerators; keep the denominator; simplify.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S10</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S11_AddDifferentDenominators">
+  <rdf:type rdf:resource="#AdditionSkill"/>
+  <usesOperation rdf:resource="#Op_Addition"/>
+  <hasDirectPrerequisite rdf:resource="#S04_MultiplesLCM"/>
+  <hasDirectPrerequisite rdf:resource="#S10_AddSameDenominator"/>
+  <hasDirectPrerequisite rdf:resource="#S05_EquivalentFractions"/>
+  <rdfs:label xml:lang="en">Add fractions with different denominators</rdfs:label>
+  <rdfs:comment xml:lang="en">Find a common denominator (LCM), rewrite, add numerators, simplify.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S11</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S12_SubtractSameDenominator">
+  <rdf:type rdf:resource="#SubtractionSkill"/>
+  <usesOperation rdf:resource="#Op_Subtraction"/>
+  <hasDirectPrerequisite rdf:resource="#S06_Simplify"/>
+  <rdfs:label xml:lang="en">Subtract fractions with the same denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Subtract the numerators; keep the denominator; simplify.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S12</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S13_SubtractDifferentDenominators">
+  <rdf:type rdf:resource="#SubtractionSkill"/>
+  <usesOperation rdf:resource="#Op_Subtraction"/>
+  <hasDirectPrerequisite rdf:resource="#S12_SubtractSameDenominator"/>
+  <hasDirectPrerequisite rdf:resource="#S04_MultiplesLCM"/>
+  <hasDirectPrerequisite rdf:resource="#S05_EquivalentFractions"/>
+  <rdfs:label xml:lang="en">Subtract fractions with different denominators</rdfs:label>
+  <rdfs:comment xml:lang="en">Find a common denominator (LCM), rewrite, subtract numerators, simplify.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S13</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S14_Multiply">
+  <rdf:type rdf:resource="#MultiplicationSkill"/>
+  <usesOperation rdf:resource="#Op_Multiplication"/>
+  <hasDirectPrerequisite rdf:resource="#S06_Simplify"/>
+  <rdfs:label xml:lang="en">Multiply fractions</rdfs:label>
+  <rdfs:comment xml:lang="en">Multiply numerators together and denominators together; simplify. No common denominator needed.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S14</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S15_Reciprocal">
+  <rdf:type rdf:resource="#FoundationSkill"/>
+  <hasDirectPrerequisite rdf:resource="#S02_NumeratorDenominator"/>
+  <rdfs:label xml:lang="en">Find the reciprocal of a fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">Swap the numerator and denominator.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S15</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</teachingOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#S16_Divide">
+  <rdf:type rdf:resource="#DivisionSkill"/>
+  <usesOperation rdf:resource="#Op_Division"/>
+  <hasDirectPrerequisite rdf:resource="#S15_Reciprocal"/>
+  <hasDirectPrerequisite rdf:resource="#S14_Multiply"/>
+  <rdfs:label xml:lang="en">Divide fractions</rdfs:label>
+  <rdfs:comment xml:lang="en">Keep the first fraction, change ÷ to x, flip the SECOND fraction, then multiply and simplify.</rdfs:comment>
+  <skillCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S16</skillCode>
+  <teachingOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</teachingOrder>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nizar (2017) learning trajectory for division of fractions</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rep_AreaModel">
+  <rdf:type rdf:resource="#Representation"/>
+  <rdfs:label xml:lang="en">Area model (shaded rectangle or circle)</rdfs:label>
+  <rdfs:comment xml:lang="en">Shows a fraction as shaded equal parts of a shape.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rep_NumberLine">
+  <rdf:type rdf:resource="#Representation"/>
+  <rdfs:label xml:lang="en">Number line</rdfs:label>
+  <rdfs:comment xml:lang="en">Shows a fraction as a point between 0 and 1 (supports magnitude thinking).</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rep_FractionBars">
+  <rdf:type rdf:resource="#Representation"/>
+  <rdfs:label xml:lang="en">Fraction bars / strips</rdfs:label>
+  <rdfs:comment xml:lang="en">Equal-length bars split into parts, good for comparing and equivalence.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rep_Symbolic">
+  <rdf:type rdf:resource="#Representation"/>
+  <rdfs:label xml:lang="en">Symbolic (written) form</rdfs:label>
+  <rdfs:comment xml:lang="en">Numerator over denominator, e.g. 3/4.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M01_AddAcross">
+  <rdf:type rdf:resource="#WholeNumberBias"/>
+  <occursInSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <occursInSkill rdf:resource="#S10_AddSameDenominator"/>
+  <indicatesGapIn rdf:resource="#S02_NumeratorDenominator"/>
+  <addressedByHint rdf:resource="#H_M01_L2"/>
+  <addressedByHint rdf:resource="#H_M01_L1"/>
+  <rdfs:label xml:lang="en">Adds numerators and adds denominators</rdfs:label>
+  <rdfs:comment xml:lang="en">Treats top and bottom as separate whole numbers when adding.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 1; Lee (2026)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add_tops_add_bottoms</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/4 + 1/4 = 2/8</wrongAnswerExample>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/5 + 1/2 = 3/7</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M01_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hintForSkill rdf:resource="#S10_AddSameDenominator"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Adds numerators and adds denominators</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is 2/8 bigger or smaller than 1/4? Adding two quarters should give MORE than one quarter, not the same.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M01_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hintForSkill rdf:resource="#S10_AddSameDenominator"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Adds numerators and adds denominators</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The denominator names the size of the parts and does not change when you add. 1/4 + 1/4 = (1+1)/4 = 2/4 = 1/2.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M02_LargerDenominator">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <indicatesGapIn rdf:resource="#S05_EquivalentFractions"/>
+  <addressedByHint rdf:resource="#H_M02_L2"/>
+  <addressedByHint rdf:resource="#H_M02_L1"/>
+  <rdfs:label xml:lang="en">Adds numerators and keeps the larger denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Does not make a common denominator; just picks the bigger one.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 2; Braithwaite et al. (2017)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add_tops_keep_larger_bottom</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/4 + 1/8 = 2/8</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M02_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Adds numerators and keeps the larger denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Quarters and eighths are different-sized parts. Can you add 1 quarter and 1 eighth and call them 2 eighths?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M02_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Adds numerators and keeps the larger denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Make the parts the same size first: 1/4 = 2/8, so 2/8 + 1/8 = 3/8.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M03_SubtractAcross">
+  <rdf:type rdf:resource="#WholeNumberBias"/>
+  <occursInSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <occursInSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <indicatesGapIn rdf:resource="#S02_NumeratorDenominator"/>
+  <addressedByHint rdf:resource="#H_M03_L1"/>
+  <addressedByHint rdf:resource="#H_M03_L2"/>
+  <rdfs:label xml:lang="en">Subtracts numerators and subtracts denominators</rdfs:label>
+  <rdfs:comment xml:lang="en">Treats top and bottom as separate whole numbers when subtracting.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 3</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sub_tops_sub_bottoms</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4/5 - 1/3 = 3/2</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M03_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Subtracts numerators and subtracts denominators</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your answer 3/2 is bigger than 4/5. Can taking something away make the number bigger?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M03_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Subtracts numerators and subtracts denominators</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use a common denominator: 4/5 = 12/15 and 1/3 = 5/15, so 12/15 - 5/15 = 7/15.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M04_SmallerDenominatorSubtract">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <indicatesGapIn rdf:resource="#S05_EquivalentFractions"/>
+  <addressedByHint rdf:resource="#H_M04_L2"/>
+  <addressedByHint rdf:resource="#H_M04_L1"/>
+  <rdfs:label xml:lang="en">Subtracts numerators and keeps the smaller denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Picks one of the denominators instead of finding a common one.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sub_tops_keep_smaller_bottom</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3/4 - 1/8 = 2/4</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M04_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Subtracts numerators and keeps the smaller denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Quarters and eighths are different-sized parts. Are you taking away a quarter or an eighth?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M04_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Subtracts numerators and keeps the smaller denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rewrite with the same denominator: 3/4 = 6/8, so 6/8 - 1/8 = 5/8.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M05_MultiplyKeepDenominator">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S14_Multiply"/>
+  <indicatesGapIn rdf:resource="#S14_Multiply"/>
+  <addressedByHint rdf:resource="#H_M05_L1"/>
+  <addressedByHint rdf:resource="#H_M05_L2"/>
+  <rdfs:label xml:lang="en">Multiplies numerators but keeps the denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Uses the addition rule (keep the denominator) for multiplication.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 4</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mul_tops_keep_bottom</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/7 x 3/7 = 6/7</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M05_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S14_Multiply"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Multiplies numerators but keeps the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiplying by a fraction smaller than 1 makes a number smaller. Is 6/7 smaller than 2/7?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M05_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S14_Multiply"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Multiplies numerators but keeps the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">For multiplication, multiply tops AND bottoms: 2/7 x 3/7 = (2x3)/(7x7) = 6/49.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M06_DivideKeepDenominator">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S16_Divide"/>
+  <indicatesGapIn rdf:resource="#S15_Reciprocal"/>
+  <addressedByHint rdf:resource="#H_M06_L2"/>
+  <addressedByHint rdf:resource="#H_M06_L1"/>
+  <rdfs:label xml:lang="en">Divides numerators but keeps the denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Uses the addition rule (keep the denominator) for division.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 5</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">div_tops_keep_bottom</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6/7 ÷ 3/7 = 2/7</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M06_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Divides numerators but keeps the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How many 3/7s fit into 6/7? Is the answer really less than 1?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M06_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Divides numerators but keeps the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keep, change, flip: 6/7 ÷ 3/7 = 6/7 x 7/3 = 42/21 = 2.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M07_FlipFirstFraction">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S16_Divide"/>
+  <indicatesGapIn rdf:resource="#S15_Reciprocal"/>
+  <addressedByHint rdf:resource="#H_M07_L1"/>
+  <addressedByHint rdf:resource="#H_M07_L2"/>
+  <rdfs:label xml:lang="en">Flips the first fraction instead of the second when dividing</rdfs:label>
+  <rdfs:comment xml:lang="en">Applies the reciprocal to the wrong fraction.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) Table 1 case 6; Braithwaite et al. (2017)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">div_flip_first</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/5 ÷ 3/7 = 5/2 x 3/7 = 15/14</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M07_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_Symbolic"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Flips the first fraction instead of the second when dividing</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which fraction are you dividing BY? Only that one gets turned upside down.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M07_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_Symbolic"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Flips the first fraction instead of the second when dividing</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keep the first fraction, change ÷ to x, flip the second: 2/5 x 7/3 = 14/15.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M08_FlipBoth">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S16_Divide"/>
+  <indicatesGapIn rdf:resource="#S15_Reciprocal"/>
+  <addressedByHint rdf:resource="#H_M08_L2"/>
+  <addressedByHint rdf:resource="#H_M08_L1"/>
+  <rdfs:label xml:lang="en">Flips both fractions when dividing</rdfs:label>
+  <rdfs:comment xml:lang="en">Over-applies the reciprocal step.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nizar (2017); Kusuma (2026)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">div_flip_both</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/3 ÷ 4/5 = 3/2 x 5/4 = 15/8</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M08_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_Symbolic"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Flips both fractions when dividing</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only the divisor (the second fraction) is flipped. What happens if the first one stays as it is?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M08_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <usesRepresentation rdf:resource="#Rep_Symbolic"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Flips both fractions when dividing</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/3 ÷ 4/5 = 2/3 x 5/4 = 10/12 = 5/6.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M09_NotSimplified">
+  <rdf:type rdf:resource="#StrategyError"/>
+  <occursInSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <occursInSkill rdf:resource="#S06_Simplify"/>
+  <occursInSkill rdf:resource="#S14_Multiply"/>
+  <occursInSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <occursInSkill rdf:resource="#S10_AddSameDenominator"/>
+  <occursInSkill rdf:resource="#S16_Divide"/>
+  <occursInSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <indicatesGapIn rdf:resource="#S03_FactorsGCF"/>
+  <addressedByHint rdf:resource="#H_M09_L1"/>
+  <addressedByHint rdf:resource="#H_M09_L2"/>
+  <rdfs:label xml:lang="en">Leaves the answer not in simplest form</rdfs:label>
+  <rdfs:comment xml:lang="en">Stops before dividing by the greatest common factor.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kusuma (2026) buggy rules for simplification</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not_simplified</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6/8 left as the final answer</wrongAnswerExample>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/4 left as the final answer</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M09_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <hintForSkill rdf:resource="#S06_Simplify"/>
+  <hintForSkill rdf:resource="#S14_Multiply"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hintForSkill rdf:resource="#S10_AddSameDenominator"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Leaves the answer not in simplest form</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your answer is correct in value, but can the top and bottom still both be divided by the same number?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M09_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <hintForSkill rdf:resource="#S06_Simplify"/>
+  <hintForSkill rdf:resource="#S14_Multiply"/>
+  <hintForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hintForSkill rdf:resource="#S10_AddSameDenominator"/>
+  <hintForSkill rdf:resource="#S16_Divide"/>
+  <hintForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <usesRepresentation rdf:resource="#Rep_FractionBars"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Leaves the answer not in simplest form</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divide top and bottom by their greatest common factor. For 6/8 the GCF is 2, so 6/8 = 3/4.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M10_SimplifyOnlyOnePart">
+  <rdf:type rdf:resource="#WholeNumberBias"/>
+  <occursInSkill rdf:resource="#S06_Simplify"/>
+  <occursInSkill rdf:resource="#S05_EquivalentFractions"/>
+  <indicatesGapIn rdf:resource="#S05_EquivalentFractions"/>
+  <addressedByHint rdf:resource="#H_M10_L1"/>
+  <addressedByHint rdf:resource="#H_M10_L2"/>
+  <rdfs:label xml:lang="en">Divides only the numerator or only the denominator</rdfs:label>
+  <rdfs:comment xml:lang="en">Changes one part of the fraction, which changes its value.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lee (2026); Sari et al. (2024)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplify_one_part</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6/8 = 3/8</wrongAnswerExample>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6/8 = 6/4</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M10_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S06_Simplify"/>
+  <hintForSkill rdf:resource="#S05_EquivalentFractions"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Divides only the numerator or only the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is 3/8 the same amount as 6/8? Shade both and check.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M10_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S06_Simplify"/>
+  <hintForSkill rdf:resource="#S05_EquivalentFractions"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Divides only the numerator or only the denominator</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To keep the same value, divide the numerator AND the denominator by the same number: 6/8 = 3/4.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M11_CompareNumeratorsOnly">
+  <rdf:type rdf:resource="#WholeNumberBias"/>
+  <rdf:type rdf:resource="#MagnitudeMisconception"/>
+  <occursInSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <occursInSkill rdf:resource="#S09_CompareUnlike"/>
+  <indicatesGapIn rdf:resource="#S09_CompareUnlike"/>
+  <addressedByHint rdf:resource="#H_M11_L2"/>
+  <addressedByHint rdf:resource="#H_M11_L1"/>
+  <rdfs:label xml:lang="en">Thinks the fraction with bigger numbers is bigger</rdfs:label>
+  <rdfs:comment xml:lang="en">Compares tops (or bottoms) as whole numbers.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lee (2026); Burr et al. (2026); Alonso-Diaz (2021)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare_bigger_numbers</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3/15 &gt; 2/10</wrongAnswerExample>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2/5 &gt; 1/2 because 2 &gt; 1 and 5 &gt; 2</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M11_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <hintForSkill rdf:resource="#S09_CompareUnlike"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Thinks the fraction with bigger numbers is bigger</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Place both fractions on a number line. Which is closer to 1?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M11_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <hintForSkill rdf:resource="#S09_CompareUnlike"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Thinks the fraction with bigger numbers is bigger</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Make a common denominator: 2/5 = 4/10 and 1/2 = 5/10, so 1/2 is larger.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M12_SmallerDenominatorSmaller">
+  <rdf:type rdf:resource="#WholeNumberBias"/>
+  <rdf:type rdf:resource="#MagnitudeMisconception"/>
+  <occursInSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <indicatesGapIn rdf:resource="#S02_NumeratorDenominator"/>
+  <addressedByHint rdf:resource="#H_M12_L2"/>
+  <addressedByHint rdf:resource="#H_M12_L1"/>
+  <rdfs:label xml:lang="en">Thinks a bigger denominator means a bigger fraction</rdfs:label>
+  <rdfs:comment xml:lang="en">Forgets that more parts means each part is smaller.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026); Yildizhan and Ertekin (2022)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare_bigger_denominator</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1/8 &gt; 1/3</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M12_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Thinks a bigger denominator means a bigger fraction</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Would you rather share a pizza with 3 people or with 8 people? Which slice is bigger?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M12_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Thinks a bigger denominator means a bigger fraction</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">With the same numerator, the smaller denominator means bigger parts, so 1/3 &gt; 1/8.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M13_GapThinking">
+  <rdf:type rdf:resource="#MagnitudeMisconception"/>
+  <occursInSkill rdf:resource="#S09_CompareUnlike"/>
+  <indicatesGapIn rdf:resource="#S05_EquivalentFractions"/>
+  <addressedByHint rdf:resource="#H_M13_L2"/>
+  <addressedByHint rdf:resource="#H_M13_L1"/>
+  <rdfs:label xml:lang="en">Gap thinking</rdfs:label>
+  <rdfs:comment xml:lang="en">Believes the smaller the gap between numerator and denominator, the bigger the fraction.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026), citing González-Forte et al. (2020)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare_gap</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4/5 = 2/3 because both have a gap of 1</wrongAnswerExample>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5/8 &gt; 3/4 is judged by gaps</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M13_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S09_CompareUnlike"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Gap thinking</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Both have a gap of 1, but are fifths and thirds the same size? Check on the number line.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M13_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S09_CompareUnlike"/>
+  <usesRepresentation rdf:resource="#Rep_NumberLine"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Gap thinking</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Compare with a common denominator: 4/5 = 12/15 and 2/3 = 10/15, so 4/5 is larger.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M14_ShadedOverUnshaded">
+  <rdf:type rdf:resource="#PartWholeMisconception"/>
+  <occursInSkill rdf:resource="#S02_NumeratorDenominator"/>
+  <occursInSkill rdf:resource="#S01_PartWhole"/>
+  <indicatesGapIn rdf:resource="#S01_PartWhole"/>
+  <addressedByHint rdf:resource="#H_M14_L1"/>
+  <addressedByHint rdf:resource="#H_M14_L2"/>
+  <rdfs:label xml:lang="en">Writes shaded parts over unshaded parts</rdfs:label>
+  <rdfs:comment xml:lang="en">Uses the unshaded parts as the denominator instead of the total parts.</rdfs:comment>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2026)</source>
+  <bugRuleId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">part_part</bugRuleId>
+  <wrongAnswerExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3 of 7 parts shaded written as 3/4</wrongAnswerExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M14_L1">
+  <rdf:type rdf:resource="#ConflictHint"/>
+  <hintForSkill rdf:resource="#S02_NumeratorDenominator"/>
+  <hintForSkill rdf:resource="#S01_PartWhole"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 1 hint for Writes shaded parts over unshaded parts</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How many equal parts is the whole shape cut into altogether?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#H_M14_L2">
+  <rdf:type rdf:resource="#WorkedStepHint"/>
+  <hintForSkill rdf:resource="#S02_NumeratorDenominator"/>
+  <hintForSkill rdf:resource="#S01_PartWhole"/>
+  <usesRepresentation rdf:resource="#Rep_AreaModel"/>
+  <rdfs:label xml:lang="en">Level 2 hint for Writes shaded parts over unshaded parts</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The denominator is the TOTAL number of equal parts: 3 shaded out of 7 parts = 3/7.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EE01_Sam_Addition">
+  <rdf:type rdf:resource="#ErroneousExample"/>
+  <illustratesMisconception rdf:resource="#M01_AddAcross"/>
+  <rdfs:label xml:lang="en">EE01 Sam Addition</rdfs:label>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sam says 1/3 + 1/3 = 2/6. Find Sam's mistake and fix it.</exampleText>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) erroneous-example tutor</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EE02_Amina_Division">
+  <rdf:type rdf:resource="#ErroneousExample"/>
+  <illustratesMisconception rdf:resource="#M07_FlipFirstFraction"/>
+  <rdfs:label xml:lang="en">EE02 Amina Division</rdfs:label>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amina says 3/4 ÷ 1/2 = 4/3 x 1/2 = 4/6. What did Amina do wrong?</exampleText>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) erroneous-example tutor</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EE03_Tunde_Comparing">
+  <rdf:type rdf:resource="#ErroneousExample"/>
+  <illustratesMisconception rdf:resource="#M11_CompareNumeratorsOnly"/>
+  <rdfs:label xml:lang="en">EE03 Tunde Comparing</rdfs:label>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tunde says 3/8 is bigger than 1/2 because 3 &gt; 1. Is he right?</exampleText>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) erroneous-example tutor</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EE04_Lily_Multiplying">
+  <rdf:type rdf:resource="#ErroneousExample"/>
+  <illustratesMisconception rdf:resource="#M05_MultiplyKeepDenominator"/>
+  <rdfs:label xml:lang="en">EE04 Lily Multiplying</rdfs:label>
+  <exampleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lily says 2/5 x 2/5 = 4/5. Explain the error.</exampleText>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Burr et al. (2020) erroneous-example tutor</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q01">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S06_Simplify"/>
+  <hasFirstOperand rdf:resource="#F_6_8"/>
+  <hasCorrectAnswer rdf:resource="#F_3_4"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <canRevealMisconception rdf:resource="#M10_SimplifyOnlyOnePart"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simplify 6/8.</questionText>
+  <rdfs:label xml:lang="en">Q01: Simplify 6/8.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_6_8">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_4"/>
+  <isEquivalentTo rdf:resource="#F_3_4"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</denominatorValue>
+  <rdfs:label xml:lang="en">6/8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_4">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_4"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</denominatorValue>
+  <rdfs:label xml:lang="en">3/4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q02">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S06_Simplify"/>
+  <hasFirstOperand rdf:resource="#F_12_18"/>
+  <hasCorrectAnswer rdf:resource="#F_2_3"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <canRevealMisconception rdf:resource="#M10_SimplifyOnlyOnePart"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simplify 12/18.</questionText>
+  <rdfs:label xml:lang="en">Q02: Simplify 12/18.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_12_18">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_3"/>
+  <isEquivalentTo rdf:resource="#F_2_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</denominatorValue>
+  <rdfs:label xml:lang="en">12/18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_3">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</denominatorValue>
+  <rdfs:label xml:lang="en">2/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q03">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S06_Simplify"/>
+  <hasFirstOperand rdf:resource="#F_15_45"/>
+  <hasCorrectAnswer rdf:resource="#F_1_3"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simplify 15/45.</questionText>
+  <rdfs:label xml:lang="en">Q03: Simplify 15/45.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_15_45">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_3"/>
+  <isEquivalentTo rdf:resource="#F_1_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</denominatorValue>
+  <rdfs:label xml:lang="en">15/45</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_1_3">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</denominatorValue>
+  <rdfs:label xml:lang="en">1/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q04">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S07_CompareSameDenominator"/>
+  <hasFirstOperand rdf:resource="#F_3_7"/>
+  <hasSecondOperand rdf:resource="#F_5_7"/>
+  <hasCorrectAnswer rdf:resource="#F_5_7"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">choice</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which is larger: 3/7 or 5/7? (or are they equal?)</questionText>
+  <rdfs:label xml:lang="en">Q04: Which is larger: 3/7 or 5/7? (or are they equal?)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_7">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_7"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</denominatorValue>
+  <rdfs:label xml:lang="en">3/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_5_7">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_5_7"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</denominatorValue>
+  <rdfs:label xml:lang="en">5/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q05">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S08_CompareSameNumerator"/>
+  <hasFirstOperand rdf:resource="#F_1_3"/>
+  <hasSecondOperand rdf:resource="#F_1_8"/>
+  <hasCorrectAnswer rdf:resource="#F_1_3"/>
+  <canRevealMisconception rdf:resource="#M12_SmallerDenominatorSmaller"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">choice</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which is larger: 1/3 or 1/8? (or are they equal?)</questionText>
+  <rdfs:label xml:lang="en">Q05: Which is larger: 1/3 or 1/8? (or are they equal?)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_1_8">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_8"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</denominatorValue>
+  <rdfs:label xml:lang="en">1/8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q06">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S09_CompareUnlike"/>
+  <hasFirstOperand rdf:resource="#F_2_5"/>
+  <hasSecondOperand rdf:resource="#F_1_2"/>
+  <hasCorrectAnswer rdf:resource="#F_1_2"/>
+  <canRevealMisconception rdf:resource="#M11_CompareNumeratorsOnly"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">choice</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which is larger: 2/5 or 1/2? (or are they equal?)</questionText>
+  <rdfs:label xml:lang="en">Q06: Which is larger: 2/5 or 1/2? (or are they equal?)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_5">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_5"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</denominatorValue>
+  <rdfs:label xml:lang="en">2/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_1_2">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_2"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</denominatorValue>
+  <rdfs:label xml:lang="en">1/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q07">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S09_CompareUnlike"/>
+  <hasFirstOperand rdf:resource="#F_4_5"/>
+  <hasSecondOperand rdf:resource="#F_2_3"/>
+  <hasCorrectAnswer rdf:resource="#F_4_5"/>
+  <canRevealMisconception rdf:resource="#M13_GapThinking"/>
+  <canRevealMisconception rdf:resource="#M11_CompareNumeratorsOnly"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">choice</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which is larger: 4/5 or 2/3? (or are they equal?)</questionText>
+  <rdfs:label xml:lang="en">Q07: Which is larger: 4/5 or 2/3? (or are they equal?)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_4_5">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_4_5"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</denominatorValue>
+  <rdfs:label xml:lang="en">4/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q08">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S10_AddSameDenominator"/>
+  <hasFirstOperand rdf:resource="#F_1_4"/>
+  <hasSecondOperand rdf:resource="#F_1_4"/>
+  <hasCorrectAnswer rdf:resource="#F_1_2"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <canRevealMisconception rdf:resource="#M01_AddAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 1/4 + 1/4. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q08: Work out 1/4 + 1/4. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_1_4">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_4"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</denominatorValue>
+  <rdfs:label xml:lang="en">1/4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q09">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S10_AddSameDenominator"/>
+  <hasFirstOperand rdf:resource="#F_2_9"/>
+  <hasSecondOperand rdf:resource="#F_4_9"/>
+  <hasCorrectAnswer rdf:resource="#F_2_3"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <canRevealMisconception rdf:resource="#M01_AddAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 2/9 + 4/9. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q09: Work out 2/9 + 4/9. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_9">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_9"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</denominatorValue>
+  <rdfs:label xml:lang="en">2/9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_4_9">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_4_9"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</denominatorValue>
+  <rdfs:label xml:lang="en">4/9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q10">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hasFirstOperand rdf:resource="#F_1_4"/>
+  <hasSecondOperand rdf:resource="#F_1_8"/>
+  <hasCorrectAnswer rdf:resource="#F_3_8"/>
+  <canRevealMisconception rdf:resource="#M02_LargerDenominator"/>
+  <canRevealMisconception rdf:resource="#M01_AddAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 1/4 + 1/8. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q10: Work out 1/4 + 1/8. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_8">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_8"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</denominatorValue>
+  <rdfs:label xml:lang="en">3/8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q11">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <hasFirstOperand rdf:resource="#F_2_3"/>
+  <hasSecondOperand rdf:resource="#F_1_4"/>
+  <hasCorrectAnswer rdf:resource="#F_11_12"/>
+  <canRevealMisconception rdf:resource="#M02_LargerDenominator"/>
+  <canRevealMisconception rdf:resource="#M01_AddAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 2/3 + 1/4. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q11: Work out 2/3 + 1/4. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_11_12">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_11_12"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</denominatorValue>
+  <rdfs:label xml:lang="en">11/12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q12">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S12_SubtractSameDenominator"/>
+  <hasFirstOperand rdf:resource="#F_5_6"/>
+  <hasSecondOperand rdf:resource="#F_1_6"/>
+  <hasCorrectAnswer rdf:resource="#F_2_3"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <canRevealMisconception rdf:resource="#M03_SubtractAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">subtract</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 5/6 - 1/6. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q12: Work out 5/6 - 1/6. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_5_6">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_5_6"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</denominatorValue>
+  <rdfs:label xml:lang="en">5/6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_1_6">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_6"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</denominatorValue>
+  <rdfs:label xml:lang="en">1/6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q13">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <hasFirstOperand rdf:resource="#F_3_4"/>
+  <hasSecondOperand rdf:resource="#F_1_8"/>
+  <hasCorrectAnswer rdf:resource="#F_5_8"/>
+  <canRevealMisconception rdf:resource="#M04_SmallerDenominatorSubtract"/>
+  <canRevealMisconception rdf:resource="#M03_SubtractAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">subtract</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 3/4 - 1/8. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q13: Work out 3/4 - 1/8. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_5_8">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_5_8"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</denominatorValue>
+  <rdfs:label xml:lang="en">5/8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q14">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <hasFirstOperand rdf:resource="#F_4_5"/>
+  <hasSecondOperand rdf:resource="#F_1_3"/>
+  <hasCorrectAnswer rdf:resource="#F_7_15"/>
+  <canRevealMisconception rdf:resource="#M03_SubtractAcross"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">subtract</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 4/5 - 1/3. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q14: Work out 4/5 - 1/3. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_7_15">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_7_15"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</denominatorValue>
+  <rdfs:label xml:lang="en">7/15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q15">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S14_Multiply"/>
+  <hasFirstOperand rdf:resource="#F_2_7"/>
+  <hasSecondOperand rdf:resource="#F_3_7"/>
+  <hasCorrectAnswer rdf:resource="#F_6_49"/>
+  <canRevealMisconception rdf:resource="#M05_MultiplyKeepDenominator"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">multiply</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 2/7 x 3/7. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q15: Work out 2/7 x 3/7. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_7">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_7"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</denominatorValue>
+  <rdfs:label xml:lang="en">2/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_6_49">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_6_49"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">49</denominatorValue>
+  <rdfs:label xml:lang="en">6/49</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q16">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S14_Multiply"/>
+  <hasFirstOperand rdf:resource="#F_3_4"/>
+  <hasSecondOperand rdf:resource="#F_2_5"/>
+  <hasCorrectAnswer rdf:resource="#F_3_10"/>
+  <canRevealMisconception rdf:resource="#M09_NotSimplified"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">multiply</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 3/4 x 2/5. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q16: Work out 3/4 x 2/5. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_10">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_10"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</denominatorValue>
+  <rdfs:label xml:lang="en">3/10</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q17">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S16_Divide"/>
+  <hasFirstOperand rdf:resource="#F_6_7"/>
+  <hasSecondOperand rdf:resource="#F_3_7"/>
+  <hasCorrectAnswer rdf:resource="#F_2_1"/>
+  <canRevealMisconception rdf:resource="#M06_DivideKeepDenominator"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">divide</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 6/7 ÷ 3/7. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q17: Work out 6/7 ÷ 3/7. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_6_7">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_6_7"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</denominatorValue>
+  <rdfs:label xml:lang="en">6/7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_1">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_1"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</denominatorValue>
+  <rdfs:label xml:lang="en">2/1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q18">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S16_Divide"/>
+  <hasFirstOperand rdf:resource="#F_2_5"/>
+  <hasSecondOperand rdf:resource="#F_3_7"/>
+  <hasCorrectAnswer rdf:resource="#F_14_15"/>
+  <canRevealMisconception rdf:resource="#M07_FlipFirstFraction"/>
+  <canRevealMisconception rdf:resource="#M08_FlipBoth"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">divide</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 2/5 ÷ 3/7. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q18: Work out 2/5 ÷ 3/7. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_14_15">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_14_15"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</denominatorValue>
+  <rdfs:label xml:lang="en">14/15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q19">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S16_Divide"/>
+  <hasFirstOperand rdf:resource="#F_3_4"/>
+  <hasSecondOperand rdf:resource="#F_1_2"/>
+  <hasCorrectAnswer rdf:resource="#F_3_2"/>
+  <canRevealMisconception rdf:resource="#M07_FlipFirstFraction"/>
+  <canRevealMisconception rdf:resource="#M08_FlipBoth"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">divide</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">simplest fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work out 3/4 ÷ 1/2. Give your answer in simplest form.</questionText>
+  <rdfs:label xml:lang="en">Q19: Work out 3/4 ÷ 1/2. Give your answer in simplest form.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_2">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_2"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</denominatorValue>
+  <rdfs:label xml:lang="en">3/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q31">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S09_CompareUnlike"/>
+  <hasFirstOperand rdf:resource="#F_2_4"/>
+  <hasSecondOperand rdf:resource="#F_3_6"/>
+  <hasCorrectAnswer rdf:resource="#F_2_4"/>
+  <canRevealMisconception rdf:resource="#M11_CompareNumeratorsOnly"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compare</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">choice</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which is larger: 2/4 or 3/6? (or are they equal?)</questionText>
+  <rdfs:label xml:lang="en">Q31: Which is larger: 2/4 or 3/6? (or are they equal?)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_2_4">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_2"/>
+  <isEquivalentTo rdf:resource="#F_1_2"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</denominatorValue>
+  <rdfs:label xml:lang="en">2/4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_6">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_1_2"/>
+  <isEquivalentTo rdf:resource="#F_1_2"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</denominatorValue>
+  <rdfs:label xml:lang="en">3/6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q20">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S01_PartWhole"/>
+  <hasFirstOperand rdf:resource="#F_3_7"/>
+  <hasCorrectAnswer rdf:resource="#F_3_7"/>
+  <canRevealMisconception rdf:resource="#M14_ShadedOverUnshaded"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">identify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A bar is cut into 7 equal parts and 3 parts are shaded. What fraction of the bar is shaded?</questionText>
+  <rdfs:label xml:lang="en">Q20: A bar is cut into 7 equal parts and 3 parts are shaded. What fraction of the bar is shaded?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q21">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S01_PartWhole"/>
+  <hasFirstOperand rdf:resource="#F_5_8"/>
+  <hasCorrectAnswer rdf:resource="#F_5_8"/>
+  <canRevealMisconception rdf:resource="#M14_ShadedOverUnshaded"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">identify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A bar is cut into 8 equal parts and 5 parts are shaded. What fraction of the bar is shaded?</questionText>
+  <rdfs:label xml:lang="en">Q21: A bar is cut into 8 equal parts and 5 parts are shaded. What fraction of the bar is shaded?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q22">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S02_NumeratorDenominator"/>
+  <hasFirstOperand rdf:resource="#F_2_5"/>
+  <hasCorrectAnswer rdf:resource="#F_2_5"/>
+  <canRevealMisconception rdf:resource="#M14_ShadedOverUnshaded"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">identify</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A bar is cut into 5 equal parts and 2 parts are shaded. What fraction of the bar is shaded?</questionText>
+  <rdfs:label xml:lang="en">Q22: A bar is cut into 5 equal parts and 2 parts are shaded. What fraction of the bar is shaded?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q23">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S03_FactorsGCF"/>
+  <hasFirstOperand rdf:resource="#F_12_18"/>
+  <hasCorrectAnswer rdf:resource="#F_6_1"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gcf</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">whole number</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the greatest common factor (GCF) of the numerator and denominator of 12/18?</questionText>
+  <rdfs:label xml:lang="en">Q23: What is the greatest common factor (GCF) of the numerator and denominator of 12/18?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_6_1">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_6_1"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</denominatorValue>
+  <rdfs:label xml:lang="en">6/1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q24">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S03_FactorsGCF"/>
+  <hasFirstOperand rdf:resource="#F_8_20"/>
+  <hasCorrectAnswer rdf:resource="#F_4_1"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gcf</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">whole number</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the greatest common factor (GCF) of the numerator and denominator of 8/20?</questionText>
+  <rdfs:label xml:lang="en">Q24: What is the greatest common factor (GCF) of the numerator and denominator of 8/20?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_8_20">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_5"/>
+  <isEquivalentTo rdf:resource="#F_2_5"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</denominatorValue>
+  <rdfs:label xml:lang="en">8/20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_4_1">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_4_1"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</denominatorValue>
+  <rdfs:label xml:lang="en">4/1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q25">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S04_MultiplesLCM"/>
+  <hasFirstOperand rdf:resource="#F_1_4"/>
+  <hasSecondOperand rdf:resource="#F_1_6"/>
+  <hasCorrectAnswer rdf:resource="#F_12_1"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lcd</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">whole number</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the lowest common denominator of 1/4 and 1/6?</questionText>
+  <rdfs:label xml:lang="en">Q25: What is the lowest common denominator of 1/4 and 1/6?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_12_1">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_12_1"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</denominatorValue>
+  <rdfs:label xml:lang="en">12/1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q26">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S04_MultiplesLCM"/>
+  <hasFirstOperand rdf:resource="#F_2_3"/>
+  <hasSecondOperand rdf:resource="#F_3_5"/>
+  <hasCorrectAnswer rdf:resource="#F_15_1"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lcd</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">whole number</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the lowest common denominator of 2/3 and 3/5?</questionText>
+  <rdfs:label xml:lang="en">Q26: What is the lowest common denominator of 2/3 and 3/5?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_3_5">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_5"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</denominatorValue>
+  <rdfs:label xml:lang="en">3/5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_15_1">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_15_1"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</denominatorValue>
+  <rdfs:label xml:lang="en">15/1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q27">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S05_EquivalentFractions"/>
+  <hasFirstOperand rdf:resource="#F_2_3"/>
+  <hasCorrectAnswer rdf:resource="#F_8_12"/>
+  <canRevealMisconception rdf:resource="#M10_SimplifyOnlyOnePart"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equivalent</questionType>
+  <targetDenominator rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</targetDenominator>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Complete the equivalent fraction: 2/3 = ?/12. Type the whole fraction, e.g. 5/12.</questionText>
+  <rdfs:label xml:lang="en">Q27: Complete the equivalent fraction: 2/3 = ?/12. Type the whole fraction, e.g. 5/12.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_8_12">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_2_3"/>
+  <isEquivalentTo rdf:resource="#F_2_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</denominatorValue>
+  <rdfs:label xml:lang="en">8/12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q28">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S05_EquivalentFractions"/>
+  <hasFirstOperand rdf:resource="#F_3_4"/>
+  <hasCorrectAnswer rdf:resource="#F_15_20"/>
+  <canRevealMisconception rdf:resource="#M10_SimplifyOnlyOnePart"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equivalent</questionType>
+  <targetDenominator rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</targetDenominator>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Complete the equivalent fraction: 3/4 = ?/20. Type the whole fraction, e.g. 5/20.</questionText>
+  <rdfs:label xml:lang="en">Q28: Complete the equivalent fraction: 3/4 = ?/20. Type the whole fraction, e.g. 5/20.</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_15_20">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ProperFraction"/>
+  <hasSimplestForm rdf:resource="#F_3_4"/>
+  <isEquivalentTo rdf:resource="#F_3_4"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</denominatorValue>
+  <rdfs:label xml:lang="en">15/20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q29">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S15_Reciprocal"/>
+  <hasFirstOperand rdf:resource="#F_3_5"/>
+  <hasCorrectAnswer rdf:resource="#F_5_3"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">reciprocal</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the reciprocal of 3/5?</questionText>
+  <rdfs:label xml:lang="en">Q29: What is the reciprocal of 3/5?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_5_3">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_5_3"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</denominatorValue>
+  <rdfs:label xml:lang="en">5/3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q30">
+  <rdf:type rdf:resource="#Exercise"/>
+  <practisesSkill rdf:resource="#S15_Reciprocal"/>
+  <hasFirstOperand rdf:resource="#F_2_7"/>
+  <hasCorrectAnswer rdf:resource="#F_7_2"/>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <questionType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">reciprocal</questionType>
+  <answerFormat rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exact fraction</answerFormat>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the reciprocal of 2/7?</questionText>
+  <rdfs:label xml:lang="en">Q30: What is the reciprocal of 2/7?</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F_7_2">
+  <rdf:type rdf:resource="#Fraction"/>
+  <rdf:type rdf:resource="#ImproperFraction"/>
+  <hasSimplestForm rdf:resource="#F_7_2"/>
+  <numeratorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</numeratorValue>
+  <denominatorValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</denominatorValue>
+  <rdfs:label xml:lang="en">7/2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Simplifier">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S06_Simplify"/>
+  <rdfs:label xml:lang="en">Simplifier</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simplifier</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Comparer">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S09_CompareUnlike"/>
+  <rdfs:label xml:lang="en">Fraction Judge</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fraction Judge</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Adder">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <rdfs:label xml:lang="en">Common Denominator Hero</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common Denominator Hero</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Subtractor">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S13_SubtractDifferentDenominators"/>
+  <rdfs:label xml:lang="en">Take-Away Expert</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Take-Away Expert</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Multiplier">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S14_Multiply"/>
+  <rdfs:label xml:lang="en">Times Master</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Times Master</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Badge_Divider">
+  <rdf:type rdf:resource="#Badge"/>
+  <awardedForSkill rdf:resource="#S16_Divide"/>
+  <rdfs:label xml:lang="en">Keep-Change-Flip Champion</rdfs:label>
+  <badgeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keep-Change-Flip Champion</badgeName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Learner_Ebuka">
+  <rdf:type rdf:resource="#Learner"/>
+  <hasMasteryRecord rdf:resource="#MR_Ebuka_S06"/>
+  <hasMasteryRecord rdf:resource="#MR_Ebuka_S10"/>
+  <hasMasteryRecord rdf:resource="#MR_Ebuka_S11"/>
+  <hasExhibited rdf:resource="#M02_LargerDenominator"/>
+  <rdfs:label xml:lang="en">Ebuka (demo learner)</rdfs:label>
+  <learnerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ebuka</learnerName>
+  <points rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</points>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MR_Ebuka_S06">
+  <rdf:type rdf:resource="#MasteryRecord"/>
+  <forSkill rdf:resource="#S06_Simplify"/>
+  <rdfs:label xml:lang="en">Ebuka - S06_Simplify</rdfs:label>
+  <masteryProbability rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.97</masteryProbability>
+  <masteryStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mastered</masteryStatus>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</attemptCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MR_Ebuka_S10">
+  <rdf:type rdf:resource="#MasteryRecord"/>
+  <forSkill rdf:resource="#S10_AddSameDenominator"/>
+  <rdfs:label xml:lang="en">Ebuka - S10_AddSameDenominator</rdfs:label>
+  <masteryProbability rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.96</masteryProbability>
+  <masteryStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mastered</masteryStatus>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</attemptCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MR_Ebuka_S11">
+  <rdf:type rdf:resource="#MasteryRecord"/>
+  <forSkill rdf:resource="#S11_AddDifferentDenominators"/>
+  <rdfs:label xml:lang="en">Ebuka - S11_AddDifferentDenominators</rdfs:label>
+  <masteryProbability rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.42</masteryProbability>
+  <masteryStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">learning</masteryStatus>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</attemptCount>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#l"/>
+
+<swrl:Variable rdf:about="urn:swrl#r"/>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#b"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Variable rdf:about="urn:swrl#h"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Learner"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasExhibited"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+              <swrl:argument2 rdf:resource="urn:swrl#m"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#addressedByHint"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:ClassAtom>
+                      <swrl:classPredicate rdf:resource="#ConflictHint"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#h"/>
+                    </swrl:ClassAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#hintForSkill"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#h"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#needsReviewOf"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label xml:lang="en">Rule 3 - review</rdfs:label>
+  <rdfs:comment xml:lang="en">A learner who shows a misconception should review the skills where it occurs.</rdfs:comment>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Learner"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasMastered"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Badge"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#b"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#awardedForSkill"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#b"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasEarnedBadge"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label xml:lang="en">Rule 2 - badges</rdfs:label>
+  <rdfs:comment xml:lang="en">A learner earns the badge linked to every skill they have mastered.</rdfs:comment>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Learner"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasMasteryRecord"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#forSkill"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#masteryStatus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                      <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mastered</swrl:argument2>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasMastered"/>
+          <swrl:argument1 rdf:resource="urn:swrl#l"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label xml:lang="en">Rule 1 - mastery</rdfs:label>
+  <rdfs:comment xml:lang="en">A learner has mastered a skill when its mastery record status is 'mastered'.</rdfs:comment>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Hint"/>
+    <rdf:Description rdf:about="#ErroneousExample"/>
+    <rdf:Description rdf:about="#Representation"/>
+    <rdf:Description rdf:about="#Badge"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Fraction"/>
+    <rdf:Description rdf:about="#Skill"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#Exercise"/>
+    <rdf:Description rdf:about="#Operation"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#DomainModel"/>
+    <rdf:Description rdf:about="#StudentModel"/>
+    <rdf:Description rdf:about="#TutorModel"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#AdditionSkill"/>
+    <rdf:Description rdf:about="#SubtractionSkill"/>
+    <rdf:Description rdf:about="#MultiplicationSkill"/>
+    <rdf:Description rdf:about="#DivisionSkill"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#FoundationSkill"/>
+    <rdf:Description rdf:about="#SimplifyingSkill"/>
+    <rdf:Description rdf:about="#ComparingSkill"/>
+    <rdf:Description rdf:about="#OperationSkill"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
